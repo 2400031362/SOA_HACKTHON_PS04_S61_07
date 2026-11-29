@@ -1,355 +1,206 @@
-PS004 Hospitality Management System
+# 🏨 PS004 | Hospitality Management System
 
-Microservices-Based Service-Oriented Architecture using Spring Boot
+<div align="center">
 
-A scalable Hospitality Management System developed using Spring Boot and Microservices Architecture. The application separates core hospitality operations into independent services, enabling modular development, service discovery, centralized API routing, database integration, and email notifications.
+### A Microservices-Based Hospitality Management Platform
 
-Project Overview
+**Built with Java · Spring Boot · Spring Cloud · MySQL**
 
-The PS004 Hospitality Management System is designed to manage essential hospitality operations through independently deployable microservices.
+[![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=openjdk)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.5-6DB33F?style=for-the-badge&logo=springboot)](https://spring.io/projects/spring-boot)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql)](https://www.mysql.com/)
+[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven)](https://maven.apache.org/)
+[![Architecture](https://img.shields.io/badge/Architecture-Microservices-blueviolet?style=for-the-badge)]()
 
-The system uses a centralized API Gateway to handle incoming client requests and Netflix Eureka for service discovery. Individual services manage specific business responsibilities and communicate within the distributed application architecture.
+</div>
 
-Key Features
+---
 
-Service Discovery: Dynamic registration and discovery of microservices using Netflix Eureka.
+## 🌟 Overview
 
-API Gateway: Centralized entry point for routing client requests.
+**PS004 Hospitality Management System** is a distributed backend application designed to streamline hospitality operations through a modular microservices architecture.
 
-User Management: Handles user-related operations.
+Developed using Spring Boot and Spring Cloud, the system separates business functionalities into independent services. It uses Netflix Eureka for service discovery, Spring Cloud Gateway for centralized routing, and MySQL for persistent data management.
 
-Property Management: Supports property information and property search operations.
+The architecture promotes modularity, maintainability, scalability, and independent service development.
 
-Reservation Management: Handles booking and reservation operations.
+## ✨ Core Features
 
-Payment Management: Dedicated service for payment-related operations.
+| Feature | Description |
+|:---|:---|
+| 🔍 Service Discovery | Dynamic service registration and discovery using Netflix Eureka |
+| 🌐 API Gateway | Centralized routing and access to backend microservices |
+| 👤 User Management | User-related REST API operations |
+| 🏢 Property Management | Property information, filtering, and search |
+| 📅 Reservation Management | Booking and reservation operations |
+| 💳 Payment Management | Dedicated payment-related operations |
+| 📧 Email Notifications | Booking notification delivery through Gmail SMTP |
+| 🗄️ Database Integration | MySQL persistence using Spring Data JPA and Hibernate |
 
-Email Notifications: Sends booking-related email notifications using Gmail SMTP.
+## 🏛️ Architecture
 
-Database Integration: Persistent data management using MySQL and Spring Data JPA.
+The system follows a distributed microservices architecture in which independent services register with the Eureka Discovery Server.
 
-RESTful APIs: Exposes HTTP endpoints for communication between clients and services.
-
-System Architecture
-
-The application follows a distributed microservices architecture.
-
-                 CLIENT APPLICATION
+```text
+                       CLIENT
                          |
                          v
                    API GATEWAY
                      :8090
                          |
-          +--------------+--------------+
-          |              |              |
-          v              v              v
-      USER SERVICE   PROPERTY       RESERVATION
-        :8083         SERVICE         SERVICE
-                       :8082           :8087
-          |              |              |
-          v              v              v
-       MySQL           MySQL           MySQL
-
-          +--------------+--------------+
+       +-----------------+------------------+
+       |          |            |             |
+       v          v            v             v
+      USER     PROPERTY    RESERVATION    PAYMENT
+    SERVICE    SERVICE      SERVICE       SERVICE
+     :8083      :8082        :8087         :8085
+       |          |            |             |
+       +----------+------------+-------------+
                          |
-              +----------+----------+
-              |                     |
-              v                     v
-        PAYMENT SERVICE      NOTIFICATION SERVICE
-             :8085                   :8086
-                                      |
-                                      v
-                                  Gmail SMTP
-                                      |
-                                      v
-                                RECIPIENT INBOX
+                    MYSQL DATABASES
 
-              EUREKA DISCOVERY SERVER
-                       :8761
-          (Service Registration and Discovery)
+                  NOTIFICATION SERVICE
+                         :8086
+                            |
+                            v
+                        GMAIL SMTP
+                            |
+                            v
+                      EMAIL DELIVERY
 
-Microservices and Port Configuration
+             EUREKA DISCOVERY SERVER :8761
+                SERVICE REGISTRATION
+```
 
-Component
+## 🧩 Microservices
 
-Service Port
+| Service | Port | Responsibility |
+|:---|:---:|:---|
+| 🔎 Discovery Server | `8761` | Service registration and discovery |
+| 🌐 API Gateway | `8090` | Centralized API routing |
+| 👤 User Service | `8083` | User management |
+| 🏢 Property Service | `8082` | Property management |
+| 📅 Reservation Service | `8087` | Booking management |
+| 💳 Payment Service | `8085` | Payment operations |
+| 📧 Notification Service | `8086` | Email notifications |
 
-Responsibility
+**Eureka Dashboard:** http://localhost:8761
 
-Discovery Server
+## 🛠️ Technology Stack
 
-8761
+| Backend | Database | Infrastructure | Tools |
+|:---:|:---:|:---:|:---:|
+| Java 17 | MySQL 8 | Netflix Eureka | Maven |
+| Spring Boot | Spring Data JPA | Spring Cloud Gateway | Git |
+| Spring Web | Hibernate | Gmail SMTP | STS |
 
-Service registration and discovery
+## 📂 Project Structure
 
-API Gateway
-
-8090
-
-Centralized request routing
-
-User Service
-
-8083
-
-User management
-
-Property Service
-
-8082
-
-Property management and search
-
-Reservation Service
-
-8087
-
-Reservation and booking management
-
-Payment Service
-
-8085
-
-Payment-related operations
-
-Notification Service
-
-8086
-
-Email notification management
-
-Service Discovery Dashboard
-
-Once the Discovery Server is running, access the Eureka dashboard:
-
-http://localhost:8761
-
-Registered services can be monitored through the dashboard.
-
-Technology Stack
-
-Category
-
-Technologies
-
-Programming Language
-
-Java 17
-
-Backend Framework
-
-Spring Boot 3.4.5
-
-Microservices Architecture
-
-Spring Boot Microservices
-
-Service Discovery
-
-Netflix Eureka
-
-API Routing
-
-Spring Cloud Gateway
-
-API Development
-
-Spring Web, REST APIs
-
-Persistence
-
-Spring Data JPA, Hibernate
-
-Database
-
-MySQL 8
-
-Build Tool
-
-Apache Maven
-
-Email Integration
-
-Spring Boot Starter Mail, Gmail SMTP
-
-Development Environment
-
-Spring Tool Suite (STS)
-
-Project Structure
-
+```text
 hospitality-system/
 │
 ├── discovery-server/
-│   └── src/
-│
 ├── api-gateway/
-│   └── src/
-│
 ├── user-service/
-│   └── src/
-│
 ├── property-service/
-│   └── src/
-│
 ├── reservation-service/
-│   └── src/
-│
 ├── payment-service/
-│   └── src/
-│
 ├── notification-service/
-│   └── src/
 │
 ├── pom.xml
 └── README.md
+```
 
-Prerequisites
+## 🚀 Getting Started
 
-Ensure the following software is installed:
+### Prerequisites
 
-Java Development Kit (JDK) 17 or later
+Make sure the following tools are installed:
 
-Apache Maven 3.9 or later
+- Java JDK 17+
+- Apache Maven 3.9+
+- MySQL Server 8+
+- Spring Tool Suite / Eclipse / IntelliJ IDEA
+- Git
 
-MySQL Server 8 or later
+### 1. Clone Repository
 
-Spring Tool Suite (STS), Eclipse, or IntelliJ IDEA
-
-Git
-
-Installation and Setup
-
-1. Clone the Repository
-
+```bash
 git clone https://github.com/2400031362/SOA_HACKTHON_PS04_S61_07.git
+```
 
-2. Navigate to the Project Directory
+### 2. Navigate to Project
 
+```bash
 cd hospitality-system
+```
 
-3. Configure MySQL
+### 3. Configure Environment
 
-Start your MySQL server and configure the database connection details in the respective service configurations.
+Configure your MySQL database connection and the following environment variables:
 
-Set the required environment variables:
+| Variable | Purpose |
+|:---|:---|
+| `DB_PASSWORD` | MySQL password |
+| `MAIL_USERNAME` | Gmail account |
+| `MAIL_PASSWORD` | Gmail App Password |
 
-Variable
+**Security:** Never commit passwords, API keys, or sensitive credentials to GitHub.
 
-Description
+### 4. Build Project
 
-DB_PASSWORD
-
-MySQL database password
-
-MAIL_USERNAME
-
-Gmail account used for SMTP
-
-MAIL_PASSWORD
-
-Gmail App Password
-
-Do not commit actual passwords, application secrets, or credentials to the repository.
-
-4. Build the Project
-
-From the root directory, execute:
-
+```bash
 mvn clean install
+```
 
-Running the Application
+### 5. Start Services
 
-Start the services in the following order:
+Start the application components in this order:
 
-Start the MySQL database server.
+1. MySQL Database
+2. Discovery Server
+3. API Gateway
+4. User Service
+5. Property Service
+6. Reservation Service
+7. Payment Service
+8. Notification Service
 
-Start the Discovery Server.
+Verify service registration through the Eureka Dashboard.
 
-Start the API Gateway.
+## 📧 Email Notification
 
-Start the User Service.
+The Notification Service integrates Gmail SMTP to send booking-related email notifications.
 
-Start the Property Service.
+**API Endpoint**
 
-Start the Reservation Service.
-
-Start the Payment Service.
-
-Start the Notification Service.
-
-Ensure that each service starts successfully and registers with the Eureka Discovery Server.
-
-Application URLs
-
-Component
-
-Local URL
-
-Eureka Dashboard
-
-http://localhost:8761
-
-API Gateway
-
-http://localhost:8090
-
-User Service
-
-http://localhost:8083
-
-Property Service
-
-http://localhost:8082
-
-Reservation Service
-
-http://localhost:8087
-
-Payment Service
-
-http://localhost:8085
-
-Notification Service
-
-http://localhost:8086
-
-Email Notification Workflow
-
-The Notification Service integrates with Gmail SMTP to deliver booking-related email notifications.
-
-Workflow:
-
-A notification request is submitted to the Notification Service.
-
-The service processes the recipient email address and message.
-
-Gmail SMTP authenticates the configured email account.
-
-The notification email is delivered to the recipient's inbox.
-
-The notification record is saved in the MySQL database with its delivery status.
-
-Email API endpoint:
-
+```http
 POST http://localhost:8086/api/notifications/send-email
+```
 
-Example JSON request:
+**Sample Request**
 
+```json
 {
   "userId": 101,
   "recipientEmail": "recipient@example.com",
   "message": "Your room booking has been confirmed!"
 }
+```
 
-API Testing
+**Successful Response**
 
-The REST APIs can be tested using tools such as:
+```json
+{
+  "channel": "EMAIL",
+  "status": "SENT"
+}
+```
 
-YARC
+## 🧪 API Testing
 
-Postman
+API endpoints can be tested using:
 
-cURL
-
-Use HTTP methods such as GET, POST, PUT, and DELETE according to the available API endpoints.
+- YARC
+- Postman
+- cURL
