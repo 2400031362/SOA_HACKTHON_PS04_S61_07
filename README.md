@@ -204,3 +204,6 @@ API endpoints can be tested using:
 - YARC
 - Postman
 - cURL
+
+# Final testing link
+https://aws-hms.lokeshsatti26.workers.dev/
