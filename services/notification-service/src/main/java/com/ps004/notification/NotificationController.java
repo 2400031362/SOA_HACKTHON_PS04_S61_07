@@ -10,5 +10,6 @@ public class NotificationController {
  @GetMapping("/{id}") public Notification one(@PathVariable Long id) { return repo.findById(id).orElseThrow(); }
  @PostMapping public Notification create(@RequestBody Notification item) { return repo.save(item); }
  @PutMapping("/{id}") public Notification update(@PathVariable Long id,@RequestBody Notification item) { item.setId(id); return repo.save(item); }
- @DeleteMapping("/{id}") public void delete(@PathVariable Long id) { repo.deleteById(id); }
+ @DeleteMapping("/{id}") public void delete(@PathVariable Long id) { repo.deleteById(id); 
+                                                                   }
 }
