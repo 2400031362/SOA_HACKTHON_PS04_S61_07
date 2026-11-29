@@ -1,0 +1,8 @@
+1. MySQL service (Windows Services / local installation)
+2. discovery-server
+3. api-gateway
+4. user-service
+5. property-service
+6. reservation-service
+7. payment-service
+8. notification-service

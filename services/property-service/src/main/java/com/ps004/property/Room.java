@@ -1,0 +1,4 @@
+package com.ps004.property;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+@Entity @Table(name="rooms") public class Room { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; private Long propertyId; private String roomType; private BigDecimal price; private Integer availableCount; public Long getId(){return id;} public void setId(Long id){this.id=id;} public Long getPropertyId(){return propertyId;} public void setPropertyId(Long v){propertyId=v;} public String getRoomType(){return roomType;} public void setRoomType(String v){roomType=v;} public BigDecimal getPrice(){return price;} public void setPrice(BigDecimal v){price=v;} public Integer getAvailableCount(){return availableCount;} public void setAvailableCount(Integer v){availableCount=v;} }

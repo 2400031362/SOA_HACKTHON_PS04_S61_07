@@ -1,0 +1,15 @@
+flowchart LR
+ U[Guest / Manager] --> G[API Gateway :8080]
+ G --> E[Eureka Discovery :8761]
+ G --> US[User Service :8081]
+ G --> PS[Property Service :8082]
+ G --> RS[Reservation Service :8083]
+ G --> PAY[Payment Service :8084]
+ G --> NS[Notification Service :8085]
+ US --> DB1[(MySQL: user_db)]
+ PS --> DB2[(MySQL: property_db)]
+ RS --> DB3[(MySQL: reservation_db)]
+ PAY --> DB4[(MySQL: payment_db)]
+ NS --> DB5[(MySQL: notification_db)]
+ RS -.-> PAY
+ RS -.-> NS

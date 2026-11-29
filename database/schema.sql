@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS user_db;
+CREATE DATABASE IF NOT EXISTS property_db;
+CREATE DATABASE IF NOT EXISTS reservation_db;
+CREATE DATABASE IF NOT EXISTS payment_db;
+CREATE DATABASE IF NOT EXISTS notification_db;
+
+USE user_db;
+CREATE TABLE IF NOT EXISTS users (id BIGINT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(100), email VARCHAR(150) UNIQUE, role VARCHAR(30));
+
+USE property_db;
+CREATE TABLE IF NOT EXISTS properties (id BIGINT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(150), city VARCHAR(100), address VARCHAR(255), description TEXT);
+CREATE TABLE IF NOT EXISTS rooms (id BIGINT PRIMARY KEY AUTO_INCREMENT, property_id BIGINT, room_type VARCHAR(80), price DECIMAL(10,2), available_count INT);
+
+USE reservation_db;
+CREATE TABLE IF NOT EXISTS reservations (id BIGINT PRIMARY KEY AUTO_INCREMENT, user_id BIGINT, property_id BIGINT, room_id BIGINT, check_in DATE, check_out DATE, guests INT, status VARCHAR(30));
+
+USE payment_db;
+CREATE TABLE IF NOT EXISTS payments (id BIGINT PRIMARY KEY AUTO_INCREMENT, reservation_id BIGINT, amount DECIMAL(10,2), method VARCHAR(30), status VARCHAR(30));
+
+USE notification_db;
+CREATE TABLE IF NOT EXISTS notifications (id BIGINT PRIMARY KEY AUTO_INCREMENT, user_id BIGINT, message VARCHAR(500), channel VARCHAR(30), status VARCHAR(30));

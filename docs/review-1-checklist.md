@@ -1,0 +1,15 @@
+# Review 1 Checklist
+- [ ] Team title + member details
+- [ ] Problem analysis
+- [ ] Requirements
+- [ ] Survey questions + actual results/screenshots
+- [ ] Empathy map based on survey
+- [ ] Persona from one respondent
+- [ ] Customer journey map
+- [ ] Architecture diagram
+- [ ] Microservices list
+- [ ] Database tables / ER design
+- [ ] Service integration explanation
+- [ ] Innovative ideas
+- [ ] LinkedIn article
+- [ ] Run demo through API Gateway
